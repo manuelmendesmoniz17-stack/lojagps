@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solicitar serviço - Segurança Eletrónica</title>
+    <link rel="stylesheet" href="Css/style.css">
+    <script src="app.js" defer></script>
+</head>
+<body>
+    <nav class="app-nav" data-app-nav></nav>
+    <main class="page-main">
+        <p class="eyebrow">Serviços automóveis</p>
+        <h1>Solicite a instalação do seu GPS ou alarme</h1>
+        <p>Escolha o serviço, informe os dados da viatura e envie o comprovativo para reservar o atendimento.</p>
+        <section class="service-prices" aria-label="Preços dos serviços">
+            <article class="panel"><h2>GPS para moto</h2><p class="product-price">35.000 Kz</p></article>
+            <article class="panel"><h2>GPS para carro sem escuta</h2><p class="product-price">50.000 Kz</p></article>
+            <article class="panel"><h2>GPS para carro com escuta</h2><p class="product-price">60.000 Kz</p></article>
+            <article class="panel"><h2>Alarme para carro</h2><p class="product-price">60.000 Kz</p></article>
+            <article class="panel"><h2>Diagnóstico automóvel</h2><p>Preço após avaliação da viatura.</p></article>
+        </section>
+        <section class="panel service-request">
+            <h2>Pedido de serviço</h2>
+            <ol class="steps"><li>Preencha o pedido</li><li>Pague por Express</li><li>Envie o comprovativo</li><li>Aguarde a validação da equipa</li></ol>
+            <p>Pagamento Express: <strong>942 666 339</strong>. Envie apenas o comprovativo de uma transferência efectuada. Para diagnóstico e deslocação, aguarde a confirmação do orçamento antes de pagar.</p>
+            <p class="form-note">O pagamento é feito por transferência Express e verificado manualmente. Nesta versão de demonstração, os pedidos e comprovativos ficam guardados apenas neste navegador; não são enviados automaticamente à loja.</p>
+            <form id="service-order-form">
+                <div class="product-form-grid">
+                    <div><label for="service-type">Serviço pretendido</label>
+                        <select id="service-type" name="serviceType" required>
+                            <option value="">Seleccione um serviço</option>
+                            <option value="gps-moto">GPS para moto — 35.000 Kz</option>
+                            <option value="gps-carro-sem-escuta">GPS para carro sem escuta — 50.000 Kz</option>
+                            <option value="gps-carro-com-escuta">GPS para carro com escuta — 60.000 Kz</option>
+                            <option value="alarme-carro">Alarme para carro — 60.000 Kz</option>
+                            <option value="diagnostico">Diagnóstico automóvel — preço após avaliação</option>
+                        </select>
+                    </div>
+                    <div><label for="service-customer">Nome completo</label><input id="service-customer" name="customer" autocomplete="name" required></div>
+                    <div><label for="service-phone">Telefone</label><input id="service-phone" name="phone" type="tel" autocomplete="tel" required></div>
+                    <div><label for="service-vehicle">Viatura (marca/modelo)</label><input id="service-vehicle" name="vehicle" required></div>
+                    <div><label for="service-date">Data preferida</label><input id="service-date" name="preferredDate" type="date"></div>
+                    <div><label for="service-location">Localização</label><input id="service-location" name="location" placeholder="Bairro ou município"></div>
+                    <div class="full-width"><label class="checkbox-label"><input id="service-displacement" name="displacement" type="checkbox"> Preciso de deslocação (valor a combinar)</label></div>
+                    <div class="full-width"><label for="service-notes">Observações</label><textarea id="service-notes" name="notes" rows="3"></textarea></div>
+                    <div class="full-width"><label for="service-proof">Comprovativo de pagamento (PDF ou imagem)</label><input id="service-proof" name="proof" type="file" accept="application/pdf,image/jpeg,image/png,image/webp"><small id="service-payment-hint">O comprovativo é obrigatório para serviços com preço definido. PDF ou imagem até 2 MB.</small></div>
+                </div>
+                <p id="service-total" class="product-price" aria-live="polite">Seleccione um serviço para ver o valor.</p>
+                <button type="submit">Enviar pedido</button>
+                <p id="service-order-feedback" class="form-note" aria-live="polite"></p>
+            </form>
+        </section>
+        <p><a class="button-link" href="https://wa.me/244942666339" target="_blank" rel="noopener">Dúvidas? Fale pelo WhatsApp</a></p>
+    </main>
+    <footer>© 2026 Segurança Eletrónica</footer>
+</body>
+</html>

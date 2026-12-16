@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel de administração - Segurança Eletrónica</title>
+    <link rel="stylesheet" href="Css/style.css">
+    <script src="app.js" defer></script>
+</head>
+<body>
+    <nav class="app-nav" data-app-nav></nav>
+    <main id="admin-app" class="page-main">
+        <header class="admin-header">
+            <div><p class="eyebrow">Gestão da loja</p><h1>Painel de administração</h1></div>
+            <a class="button-link" href="Produtos.html">Ver loja</a>
+        </header>
+        <section class="metrics-grid" aria-label="Resumo de hoje">
+            <article class="metric-card"><span>Produtos no catálogo</span><strong id="metric-products">0</strong></article>
+            <article class="metric-card"><span>Unidades em stock</span><strong id="metric-stock">0</strong></article>
+            <article class="metric-card"><span>Encomendas de hoje</span><strong id="metric-orders">0</strong></article>
+            <article class="metric-card"><span>Vendas de hoje</span><strong id="metric-sales">0 Kz</strong></article>
+        </section>
+        <section class="panel" id="pos-app">
+            <h2>Venda presencial / balcão</h2>
+            <p>Adicione vários produtos e serviços à mesma venda. Para diagnóstico, o funcionário indica o preço combinado com o cliente.</p>
+            <form id="pos-form">
+                <div class="product-form-grid">
+                    <div><label for="pos-customer">Nome do cliente</label><input id="pos-customer" name="customer" required></div>
+                    <div><label for="pos-phone">Telefone</label><input id="pos-phone" name="phone" type="tel" required></div>
+                    <div><label for="pos-item">Produto ou serviço</label><select id="pos-item" name="itemId"></select></div>
+                    <div><label for="pos-quantity">Quantidade</label><input id="pos-quantity" name="quantity" type="number" min="1" step="1" value="1" required></div>
+                    <div id="pos-custom-price-field" hidden><label for="pos-custom-price">Preço do diagnóstico (Kz)</label><input id="pos-custom-price" name="customPrice" type="number" min="1" step="1"></div>
+                </div>
+                <div class="form-actions"><button type="button" id="pos-add-item">Adicionar à venda</button></div>
+                <div class="table-wrap">
+                    <table><thead><tr><th>Tipo</th><th>Artigo</th><th>Qtd.</th><th>Preço</th><th>Subtotal</th><th>Acção</th></tr></thead><tbody id="pos-items"></tbody></table>
+                </div>
+                <p id="pos-total" class="product-price" aria-live="polite">Adicione produtos ou serviços à venda.</p>
+                <div><label for="pos-payment">Dinheiro recebido (Kz)</label><input id="pos-payment" name="payment" type="number" min="0" step="1" required></div>
+                <button type="submit">Registar venda e entregar serviço/produtos</button>
+                <p id="pos-feedback" class="form-note" aria-live="polite"></p>
+            </form>
+        </section>
+        <section class="panel">
+            <h2 id="form-title">Adicionar produto</h2>
+            <form id="product-form">
+                <input type="hidden" name="productId">
+                <div class="product-form-grid">
+                    <div><label for="product-name">Nome do produto</label><input id="product-name" name="name" required></div>
+                    <div><label for="product-price">Preço (Kz)</label><input id="product-price" name="price" type="number" min="0" step="1" required></div>
+                    <div class="full-width"><label for="product-description">Detalhes/descrição</label><textarea id="product-description" name="description" rows="3" required></textarea></div>
+                    <div><label for="product-stock">Quantidade em stock</label><input id="product-stock" name="stock" type="number" min="0" step="1" required></div>
+                    <div><label for="product-image">Fotografia principal</label><select id="product-image" name="image" required></select></div>
+                </div>
+                <div class="form-actions"><button type="submit">Guardar produto</button><button type="button" id="cancel-edit" class="button-secondary" hidden>Cancelar edição</button></div>
+            </form>
+        </section>
+        <section class="panel">
+            <h2>Galeria de imagens</h2>
+            <p>Escolha ficheiros de imagem do seu dispositivo. Depois, seleccione a fotografia principal no formulário do produto.</p>
+            <label for="gallery-files">Adicionar imagens à galeria</label>
+            <input id="gallery-files" type="file" accept="image/*" multiple>
+        </section>
+        <section class="panel">
+            <h2>Produtos e stock</h2>
+            <div class="table-wrap"><table><thead><tr><th>Foto</th><th>Produto</th><th>Preço</th><th>Stock</th><th>Acções</th></tr></thead><tbody id="admin-products"></tbody></table></div>
+        </section>
+        <section class="panel">
+            <h2>Encomendas online e comprovativos</h2>
+            <p>Valide o pagamento antes de autorizar a entrega. Ao rejeitar um pedido, as unidades reservadas voltam ao stock.</p>
+            <div id="product-orders" class="service-orders" aria-live="polite"></div>
+        </section>
+        <section class="panel">
+            <h2>Pedidos de serviço e comprovativos</h2>
+            <p>Verifique o pagamento antes de aprovar a entrega ou marcação do serviço.</p>
+            <div id="service-orders" class="service-orders" aria-live="polite"></div>
+        </section>
+        <section class="panel">
+            <h2>Vendas por dia</h2>
+            <div class="table-wrap"><table><thead><tr><th>Dia</th><th>Encomendas</th><th>Total vendido</th></tr></thead><tbody id="daily-sales"></tbody></table></div>
+        </section>
+        <section class="panel">
+            <h2>Encomendas recentes</h2>
+            <div class="table-wrap"><table><thead><tr><th>Referência</th><th>Cliente</th><th>Data</th><th>Total</th><th>Tipo</th><th>Acção</th></tr></thead><tbody id="recent-orders"></tbody></table></div>
+        </section>
+        <p class="form-note">Os dados desta demonstração ficam apenas neste navegador. Para gerir utilizadores e vendas de vários dispositivos com segurança, é necessário ligar a loja a um servidor e a uma base de dados.</p>
+    </main>
+</body>
+</html>

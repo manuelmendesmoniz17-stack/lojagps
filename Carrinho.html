@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrinho - Segurança Eletrónica</title>
+    <link rel="stylesheet" href="Css/style.css">
+    <script src="app.js" defer></script>
+</head>
+<body>
+    <nav class="app-nav" data-app-nav></nav>
+    <main class="page-main">
+        <h1>O meu carrinho</h1>
+        <p>Preencha os dados de entrega, escolha o método de pagamento e anexe o comprovativo para enviar o pedido.</p>
+        <section id="cart-content" class="panel" aria-live="polite"></section>
+        <div class="cart-actions"><button type="button" id="checkout-btn">Confirmar compra</button></div>
+        <section id="checkout-section" class="panel" hidden>
+            <h2>Dados da encomenda</h2>
+            <form id="checkout-form">
+                <div class="product-form-grid">
+                    <div><label for="checkout-customer">Nome completo</label><input id="checkout-customer" name="customer" autocomplete="name" required></div>
+                    <div><label for="checkout-phone">Telefone</label><input id="checkout-phone" name="phone" type="tel" autocomplete="tel" required></div>
+                    <div><label for="checkout-delivery">Tipo de entrega</label>
+                        <select id="checkout-delivery" name="deliveryType" required>
+                            <option value="">Seleccione o tipo de entrega</option>
+                            <option value="pickup">Levantamento na loja</option>
+                            <option value="home">Entrega ao domicílio</option>
+                        </select>
+                    </div>
+                    <div class="full-width"><label for="checkout-address">Endereço / localização para entrega</label><textarea id="checkout-address" name="address" rows="2" autocomplete="street-address" placeholder="Indique o endereço ou bairro para entrega ao domicílio"></textarea></div>
+                    <div><label for="checkout-payment">Método de pagamento</label>
+                        <select id="checkout-payment" name="paymentMethod" required>
+                            <option value="express">Express</option>
+                            <option value="iban">Transferência por IBAN</option>
+                        </select>
+                    </div>
+                    <div class="full-width payment-instructions"><strong>Dados para pagamento</strong><p id="checkout-payment-details" aria-live="polite"></p></div>
+                    <div class="full-width"><label for="checkout-proof">Comprovativo de pagamento (PNG ou imagem)</label><input id="checkout-proof" name="proof" type="file" accept="image/*" required><small>Envie uma imagem PNG, JPG ou outro formato de imagem até 2 MB.</small></div>
+                </div>
+                <button type="submit">Enviar encomenda para validação</button>
+                <p id="checkout-feedback" class="form-note" aria-live="polite"></p>
+            </form>
+        </section>
+        <section id="order-status" class="panel" aria-live="polite" hidden>
+            <h2>Estado das minhas encomendas</h2>
+            <div id="customer-orders" class="service-orders"></div>
+            <p class="form-note">As actualizações ficam disponíveis nesta página. Nesta versão, não são enviadas notificações fora do navegador.</p>
+        </section>
+    </main>
+</body>
+</html>
